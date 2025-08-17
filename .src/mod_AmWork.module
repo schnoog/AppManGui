@@ -1,0 +1,143 @@
+' Gambas module file
+
+Public ambin As String
+Public Installed As Variant
+Public InstLabel As Variant
+Public Available As Variant
+Public AvailLabel As Variant
+
+Public Function OutPutInstalled()
+  
+  Dim t As String
+  For Each t In Installed
+    Print "Res:  " & t
+  Next
+
+  
+End
+
+Public Function UpdateApp(Optional strAppName As String) As String
+  Dim strX As String
+  If Len(strAppName) < 1 Then 
+    Exec [ambin, "-u"] To strX
+  Else 
+    Exec [ambin, "-u", strAppName] To strX
+  Endif 
+  Return Trim(strX)
+End
+
+Public Function UninstallApp(strAppName As String) As String
+  If Len(strAppName) < 1 Then 
+    Return "" 
+  Endif 
+  Dim strX As String
+  Exec [ambin, "-R", strAppName] To strX
+  Return Trim(strX)  
+End
+
+Public Function InstallApp(strAppName As String) As String
+  If Len(strAppName) < 1 Then 
+    Return "" 
+  Endif 
+  Dim strX As String
+  Exec [ambin, "-i", "--debug", strAppName] To strX
+  Return Trim(strX)
+End
+
+
+
+Public Sub GetAMBinary()
+  Dim sOutput As String
+  Exec ["which", "am"] To sOutput
+  If sOutput = "" Then
+  Exec ["which", "am"] To sOutput
+  Endif 
+  ambin = Trim(sOutput) 
+End
+
+
+Public Function GetInstalledPackages()
+  Installed = []
+  InstLabel = []
+  If Len(ambin) < 1 Then 
+    GetAMBinary()
+  Endif
+  Dim varX As Variant
+  Dim varY As Variant
+  Dim dump As Variant
+  Dim item As Variant
+  Dim dat As Variant
+  Dim strW, strL As String
+  Exec [ambin, "-f"] To varX
+  varY = Split(varX, "\n")
+  Dim Ele As String
+  Dim i As Integer
+  For Each Ele In varY
+    If InStr(Ele, "◆") Then 
+        dump = Split(Str(Ele), " ")
+        If dump[2] = "am" Then          
+        Else
+          strW = Str(ele)
+          strW = Mid(strW, 5)
+          dat = Split(strw, "|")
+          For Each item In dat
+            item = Trim(item)
+          Next
+          
+          
+          Print strW
+         
+ 
+          For i = 0 To dat.Max
+            
+            Print i & ": " & Trim(dat[i])
+            
+          Next
+          strL = Str(dat[0]) & " V:" & dat[2]
+          InstLabel.Add(strL)
+          Installed.Add(Str(dat[0]))
+          ' Installed.Add(dump[2])
+        Endif
+
+    Endif
+  Next
+End
+
+
+Public Function GetSearchPackages(seachString As String)
+  Available = []
+  AvailLabel = []
+  If Len(ambin) < 1 Then 
+    GetAMBinary()
+  Endif
+  Dim varX As Variant
+  Dim varY As Variant
+  Dim dump As Variant
+  Dim dat As Variant
+  Dim strW, strL As String
+  
+  Exec [ambin, "-q", seachString] To varX
+  varY = Split(varX, "\n")
+  Dim Ele As String
+  Dim i As Integer
+  For Each Ele In varY
+    If InStr(Ele, "◆") Then 
+
+        dump = Split(Str(Ele), " ")          
+          strW = Str(ele)
+          strW = Mid(strW, 5)
+          dat = Split(strw, " ")
+          For i = 0 To dat.Max
+'            Print "Dat " & i & ":" & dat[i]
+          Next
+          
+          
+          Print "name:" & dat[1]
+          Print "lavel:" & strW
+          Available.Add(dat[1])
+          AvailLabel.Add(strW)
+
+
+    Endif
+  Next
+End

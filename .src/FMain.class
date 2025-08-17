@@ -1,0 +1,126 @@
+' Gambas class file
+
+
+Public Sub Button1_Click()
+' mod_AmWork.GetAMBinary()
+  mod_AmWork.GetInstalledPackages()
+End
+
+
+Public Sub Form_Open()
+  RefreshInstalled
+
+End
+
+Public Sub ListView1_Click()
+  Dim T As Variant
+  T = ListView1.Selection
+  Print T[0]
+  SelName.Visible = True
+  SelName.Text = T[0]
+  BtnUninstall.Visible = True
+  BtnUpdate.Visible = True
+  
+End
+
+Public Sub BtnUpdate_Click()
+  Dim strApp As String
+  strApp = SelName.Text
+  Print strApp
+  Dim T As String
+  T = mod_AmWork.UpdateApp(strApp)
+  Message(T)
+  RefreshInstalled
+End
+
+Public Sub BtnUninstall_Click()
+  Dim strApp As String
+  strApp = SelName.Text
+  Print strApp
+
+  If message.question("Uninstall the appimag " & strApp, "OK", "No", "WHAT?, Hell no!") = 1 Then
+    Dim T As String
+    Print "uninstall " & strApp
+    T = mod_AmWork.UninstallApp(strApp)
+    Message(T)
+  'T = mod_AmWork.UpdateApp(strApp)
+  'Print T
+    RefreshInstalled
+  Endif
+
+End
+
+Public Sub RefreshInstalled()
+  
+  mod_AmWork.GetInstalledPackages()
+  Dim t As String
+  ListView1.Clear
+  Dim l As Long
+  For l = 0 To mod_AmWork.Installed.Max
+    ListView1.Add(mod_AmWork.Installed[l], mod_AmWork.InstLabel[l])   
+  Next
+  BtnUninstall.Visible = False
+  BtnUpdate.Visible = False  
+  SelName.Visible = False
+  BtnInst.Visible = False
+End
+
+
+
+Public Sub Button2_Click()
+  Dim strT As String
+  strT = SearchBox.Text
+  mod_AmWork.GetSearchPackages(strT)
+  Dim X As String
+  Dim l As Long
+  For l = 0 To mod_AmWork.Available.Max
+   
+    ListView2.Add(mod_AmWork.Available[l], mod_AmWork.AvailLabel[l])
+    
+    
+  Next
+  
+  
+
+End
+
+Public Sub ListView2_Click()
+  Dim T As Variant
+  T = ListView2.Selection
+  Print T[0]
+  SelName.Visible = True
+  InstName.Text = T[0]
+  BtnInst.Visible = True
+  
+
+End
+
+Public Sub BtnInst_Click()
+  Dim strApp As String
+  strApp = InstName.Text
+  Print strApp
+  Dim T As String
+  T = mod_AmWork.InstallApp(strApp)
+  RefreshInstalled
+  Message(T)
+
+  
+
+End
+
+Public Sub Button3_Click()
+
+  RefreshInstalled
+
+End
+
+Public Sub ListView1_DblClick()
+
+  Dim T As Variant
+  T = ListView1.Selection
+  Dim strApp As String
+  strApp = Trim(T[0])
+  If Len(strApp) > 0 Then
+  Exec [strApp]
+  Endif
+End

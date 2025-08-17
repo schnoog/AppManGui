@@ -1,0 +1,65 @@
+# Gambas Form File 3.0
+
+{ Form Form
+  MoveScaled(0,0,89,66)
+  Text = ("Install")
+  { Button1 Button
+    MoveScaled(36,59,39,6)
+  }
+  { TabStrip1 TabStrip
+    MoveScaled(1,1,81,57)
+    Count = 3
+    Index = 0
+    Text = ("Installed")
+    { ListView1 ListView
+      MoveScaled(4,3,73,33)
+    }
+    { SelName Label
+      MoveScaled(2,37,13,3)
+      Font = Font["-3"]
+    }
+    { BtnUpdate Button
+      MoveScaled(11,37,15,5)
+      Tag = "InstAkt"
+      Text = ("Update")
+    }
+    { BtnUninstall Button
+      MoveScaled(27,37,14,5)
+      Tag = "InstAkt"
+      Text = ("Uninstall")
+    }
+    { RetVal Label
+      MoveScaled(5,44,67,3)
+    }
+    { Button3 Button
+      MoveScaled(63,38,9,3)
+      Text = ("Refresh")
+    }
+    Index = 1
+    Text = ("Install")
+    { ListView2 ListView
+      MoveScaled(3,6,70,39)
+    }
+    { SearchBox TextBox
+      MoveScaled(13,1,30,4)
+    }
+    { Button2 Button
+      MoveScaled(45,1,12,4)
+      Text = ("Search")
+    }
+    { TextLabel1 TextLabel
+      MoveScaled(2,2,14,2)
+      Text = ("Search-Term:")
+    }
+    { InstName TextLabel
+      MoveScaled(3,47,9,4)
+    }
+    { BtnInst Button
+      MoveScaled(22,47,13,4)
+      Text = ("Install")
+    }
+    Index = 2
+    Text = ("Tab 3")
+    Index = 0
+  }
+}
